@@ -22,65 +22,104 @@
                         height: 600px;
                         width: 300px;
                         background: #ccefff;
+                        overflow: hidden;
                         box-shadow:
                               0 19px 38px rgba(0, 0, 0, 0.3),
                               0 19px 38px rgba(0, 0, 0, 0.22);
                   }
+
                   .layer-1 {
-                        position: absolute;
                         z-index: 1;
-                        height: 450px;
+                        position: absolute;
                         width: 80px;
-                        background: rgba(255, 255, 255, 0.5);
+                        height: 450px;
                         bottom: 0;
                         right: 60px;
                   }
                   .layer-2 {
-                        position: absolute;
                         z-index: 2;
-                        height: 450px;
+                        position: absolute;
                         width: 80px;
-                        background: white;
+                        height: 450px;
                         bottom: 0;
                         left: 60px;
                   }
+
+                  /* Montaña 1: Grande al fondo */
                   .layer-3 {
-                        position: absolute;
                         z-index: 3;
-                        left: 0;
-                        right: 0;
-                        margin: 0 auto;
+                        position: absolute;
                         width: 220px;
                         height: 400px;
-                        background: wheat;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        margin: 0 auto; /* Centrada horizontalmente */
+                  }
+
+                  /* 3er Conejo intermedio (z-index: 4) */
+                  .layer-4 {
+                        z-index: 4;
+                        position: absolute;
+                        width: 80px;
+                        height: 350px;
+                        left: 15px;
                         bottom: 0;
                   }
-                  .layer-4 {
-                        position: absolute;
-                        z-index: 4;
-                  }
+
+                  /* Montaña 2: Mediana a la izquierda */
                   .layer-5 {
                         position: absolute;
                         z-index: 5;
+                        height: 300px;
+                        width: 200px;
+                        bottom: 0;
+                        left: 0; /* Pegada al borde izquierdo */
                   }
+
+                  /* 4to Conejo delantero (z-index: 6) */
                   .layer-6 {
-                        position: absolute;
                         z-index: 6;
+                        position: absolute;
+                        width: 80px;
+                        height: 250px;
+                        bottom: 0;
+                        right: 35px;
                   }
+
+                  /* Montaña 3: Pequeña al frente a la derecha */
                   .layer-7 {
                         position: absolute;
                         z-index: 7;
+                        height: 200px;
+                        width: 150px;
+                        bottom: 0;
+                        right: 0; /* Pegada al borde derecho */
                   }
+
                   .layer-8 {
+                        background: #5b9a59;
+                        bottom: 0;
+                        height: 120px;
+                        left: 0;
+                        margin: 0 auto;
                         position: absolute;
+                        right: 0;
+                        width: 200px;
                         z-index: 8;
                   }
+
                   .layer-9 {
+                        background: white;
+                        bottom: 0;
+                        height: 100px;
                         position: absolute;
+                        width: 120px;
                         z-index: 9;
                   }
+
                   .layer-10 {
-                        background: pink;
+                        background: white;
                         bottom: 0;
                         height: 100px;
                         position: absolute;
@@ -88,6 +127,7 @@
                         width: 120px;
                         z-index: 10;
                   }
+
                   .left-ear--outer {
                         background: white;
                         border-radius: 90%;
@@ -105,30 +145,162 @@
                         left: 15px;
                         top: 8px;
                   }
+                  .right-ear--outer {
+                        background: white;
+                        border-radius: 90%;
+                        width: 20px;
+                        height: 50px;
+                        position: absolute;
+                        right: 10px;
+                  }
+                  .right-ear--inner {
+                        background: pink;
+                        border-radius: 90%;
+                        width: 10px;
+                        height: 50px;
+                        position: absolute;
+                        right: 15px;
+                        top: 8px;
+                  }
+                  .head {
+                        background: white;
+                        width: 100%;
+                        height: 80px;
+                        position: absolute;
+                        border-radius: 50%;
+                        top: 30px;
+                        left: 0;
+                        right: 0;
+                        margin: 0 auto;
+                  }
+                  .head__eye {
+                        background: gray;
+                        border-radius: 50%;
+                        width: 4px;
+                        height: 4px;
+                        position: absolute;
+                        top: 15px;
+                  }
+                  .head__eye--left {
+                        left: 25px;
+                  }
+                  .head__eye--right {
+                        right: 25px;
+                  }
+
+                  /* Bloque base de la montaña (tierra) */
+                  .wall {
+                        background-color: #a55d3b;
+                        border-radius: 20px 20px 0 0;
+                        box-shadow:
+                              0 19px 38px rgba(0, 0, 0, 0.3),
+                              0 15px 12px rgba(0, 0, 0, 0.22);
+                        overflow: hidden; /* Recorta el césped con las esquinas redondeadas */
+                        position: absolute;
+                        bottom: 0;
+                  }
+
+                  /* Franja de césped con efecto zigzag */
+                  .lawn {
+                        height: 36px;
+                        width: 100%;
+                        background:
+                              linear-gradient(
+                                          135deg,
+                                          #5b9a59 25%,
+                                          transparent 25%
+                                    ) -18px
+                                    0,
+                              linear-gradient(
+                                          -135deg,
+                                          #5b9a59 25%,
+                                          transparent 25%
+                                    ) -18px
+                                    0,
+                              linear-gradient(
+                                    45deg,
+                                    transparent 75%,
+                                    #5b9a59 75%
+                              ),
+                              linear-gradient(
+                                    -45deg,
+                                    transparent 75%,
+                                    #5b9a59 75%
+                              );
+                        background-size: 36px 36px;
+                        background-repeat: repeat-x;
+                  }
             </style>
       </head>
       <body>
             <div class="phone">
-                  <!-- bunny 1 -->
+                  <!-- CONEJITO 1 -->
                   <div class="layer-1">
                         <div class="left-ear--outer"></div>
                         <div class="left-ear--inner"></div>
-                        <div class="left-right--outner"></div>
-                        <div class="left-right--inner"></div>
+                        <div class="right-ear--outer"></div>
+                        <div class="right-ear--inner"></div>
                         <div class="head">
                               <div class="head__eye head__eye--left"></div>
                               <div class="head__eye head__eye--right"></div>
                         </div>
                   </div>
 
-                  <div class="layer-2"></div>
-                  <div class="layer-3"></div>
-                  <div class="layer-4"></div>
-                  <div class="layer-5"></div>
-                  <div class="layer-6"></div>
-                  <div class="layer-7"></div>
+                  <!-- CONEJITO 2 -->
+                  <div class="layer-2">
+                        <div class="left-ear--outer"></div>
+                        <div class="left-ear--inner"></div>
+                        <div class="right-ear--outer"></div>
+                        <div class="right-ear--inner"></div>
+                        <div class="head">
+                              <div class="head__eye head__eye--left"></div>
+                              <div class="head__eye head__eye--right"></div>
+                        </div>
+                  </div>
+
+                  <!-- Montaña grande del fondo -->
+                  <div class="layer-3 wall">
+                        <div class="lawn"></div>
+                  </div>
+
+                  <!-- 3er Conejo intermedio (z-index: 4) -->
+                  <div class="layer-4">
+                        <div class="left-ear--outer"></div>
+                        <div class="left-ear--inner"></div>
+                        <div class="right-ear--outer"></div>
+                        <div class="right-ear--inner"></div>
+                        <div class="head">
+                              <div class="head__eye head__eye--left"></div>
+                              <div class="head__eye head__eye--right"></div>
+                        </div>
+                  </div>
+
+                  <!-- Montaña mediana izquierda -->
+                  <div class="layer-5 wall">
+                        <div class="lawn"></div>
+                  </div>
+
+                  <!-- 4to Conejo delantero (z-index: 6) -->
+                  <div class="layer-6">
+                        <div class="left-ear--outer"></div>
+                        <div class="left-ear--inner"></div>
+                        <div class="right-ear--outer"></div>
+                        <div class="right-ear--inner"></div>
+                        <div class="head">
+                              <div class="head__eye head__eye--left"></div>
+                              <div class="head__eye head__eye--right"></div>
+                        </div>
+                  </div>
+
+                  <!-- Montaña pequeña derecha -->
+                  <div class="layer-7 wall">
+                        <div class="lawn"></div>
+                  </div>
+
                   <div class="layer-8"></div>
+
                   <div class="layer-9"></div>
+
                   <div class="layer-10"></div>
             </div>
       </body>
