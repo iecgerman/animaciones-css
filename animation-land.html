@@ -18,8 +18,8 @@
                               0 15px 12px rgba(0, 0, 0, 0.22);
                   }
                   body {
-                        display: grid;
                         counter-reset: score;
+                        display: grid;
                         height: 100vh;
                         margin: 0;
                         place-items: center;
@@ -32,6 +32,7 @@
                         height: 50px;
                         position: absolute;
                         left: 10px;
+                        top: 0;
                   }
                   .left-ear--inner {
                         background: pink;
@@ -49,6 +50,7 @@
                         height: 50px;
                         position: absolute;
                         right: 10px;
+                        top: 0;
                   }
                   .right-ear--inner {
                         background: pink;
@@ -207,10 +209,23 @@
                         counter-increment: score;
                   }
 
+                  .score {
+                        position: absolute;
+                        top: 15px;
+                        left: 0;
+                        right: 0;
+                        text-align: center;
+                        z-index: 11;
+                        font-family: sans-serif;
+                        color: white;
+                        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+                  }
+
                   .score::after {
                         content: counter(score);
                   }
 
+                  /* 1er Conejo */
                   .layer-1 {
                         z-index: 1;
                         position: absolute;
@@ -237,9 +252,7 @@
                         }
                   }
 
-                  .layer-1 input[type='checkbox'] {
-                  }
-
+                  /* 2do Conejo */
                   .layer-2 {
                         z-index: 2;
                         position: absolute;
@@ -253,14 +266,12 @@
                         animation-timing-function: ease-in-out;
                         animation-iteration-count: infinite;
                   }
-                  .layer-2 input[type='checkbox'] {
-                  }
 
                   /* Montaña 1: Grande al fondo */
                   .layer-3 {
-                        background: var(--light-brown);
+                        /* background: var(--light-brown); */
                         border-radius: 20px;
-                        box-shadow: var(--shadow);
+                        /* box-shadow: var(--shadow); */
                         bottom: 0;
                         height: 400px;
                         left: 0;
@@ -439,6 +450,7 @@
 
                   <!-- CONEJITO 2 -->
                   <div class="layer-2">
+                        <input type="checkbox" />
                         <div class="left-ear--outer"></div>
                         <div class="left-ear--inner"></div>
                         <div class="right-ear--outer"></div>
@@ -457,6 +469,7 @@
 
                   <!-- 3er Conejo intermedio (z-index: 4) -->
                   <div class="layer-4">
+                        <input type="checkbox" />
                         <div class="left-ear--outer"></div>
                         <div class="left-ear--inner"></div>
                         <div class="right-ear--outer"></div>
@@ -470,10 +483,12 @@
                   <!-- Montaña mediana izquierda -->
                   <div class="layer-5 wall">
                         <div class="lawn"></div>
+                        <div class="land"></div>
                   </div>
 
                   <!-- 4to Conejo delantero (z-index: 6) -->
                   <div class="layer-6">
+                        <input type="checkbox" />
                         <div class="left-ear--outer"></div>
                         <div class="left-ear--inner"></div>
                         <div class="right-ear--outer"></div>
@@ -505,6 +520,7 @@
                         <div class="layer-10__left-cloud"></div>
                         <div class="layer-10__right-cloud"></div>
                   </div>
+                  <h3 class="score">Score:</h3>
             </div>
       </body>
 </html>
